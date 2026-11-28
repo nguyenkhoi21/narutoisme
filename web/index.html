@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naruto Is Me - Đăng nhập</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, #2c170f, #0b0b0f);
+      font-family: system-ui, -apple-system, sans-serif; color: #f5efe6;
+    }
+    .card {
+      width: 370px; padding: 28px; border-radius: 14px;
+      background: rgba(24, 21, 19, 0.94); border: 1px solid #d47e2a;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #ffb347; text-align: center; }
+    p.sub { margin: 0 0 20px; font-size: 13px; color: #b8aa99; text-align: center; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #e2d6c6; }
+    input, select {
+      width: 100%; padding: 10px 12px; margin-bottom: 16px; border-radius: 8px;
+      border: 1px solid #4d3c2e; background: #141210; color: #fff; font-size: 14px;
+    }
+    button {
+      width: 100%; padding: 11px; border: none; border-radius: 8px; cursor: pointer;
+      background: linear-gradient(135deg, #e66b19, #c83e11); color: #fff;
+      font-size: 15px; font-weight: 700;
+    }
+    button:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <form class="card" action="/api/login" method="get">
+    <h1>Naruto Is Me</h1>
+    <p class="sub">All-in-One Ruffle WebAssembly (Không cần Flash)</p>
+    <label for="loginname">Tên tài khoản</label>
+    <input id="loginname" name="loginname" type="text" value="khoila1" required />
+    <label for="serverid">Máy chủ</label>
+    <select id="serverid" name="serverid">
+      <option value="1">S1 - Làng Lá</option>
+      <option value="3">S3 - Khu 3</option>
+    </select>
+    <button type="submit">Vào Game</button>
+  </form>
+</body>
+</html>

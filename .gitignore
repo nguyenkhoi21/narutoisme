@@ -1,0 +1,8 @@
+runtime/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+*.tar.gz
+*.log
+.env

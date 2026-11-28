@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Naruto Is Me - Đang chơi (No Flash)</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0; background: #000; color: #eee;
+      font-family: system-ui, sans-serif; height: 100%; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #bar {
+      width: 1248px; max-width: 100vw; display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 10px; box-sizing: border-box; font-size: 13px; background: #141414;
+      border-bottom: 1px solid #333;
+    }
+    #flashContent { width: 1248px; height: 648px; max-width: 100vw; background: #000; }
+    ruffle-player { width: 1248px; height: 648px; display: block; }
+  </style>
+  <script src="/history/history.js"></script>
+  <script src="/js/copyright.js"></script>
+  <script src="/js/hycs.js"></script>
+  <script>
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+      return m ? decodeURIComponent(m[2]) : "";
+    }
+    function getUrlParams() {
+      const params = {};
+      const qs = window.location.search.slice(1);
+      if (!qs) return params;
+      for (const pair of qs.split("&")) {
+        const [k, v = ""] = pair.split("=");
+        if (k) params[k] = v;
+      }
+      return params;
+    }
+    function getLoginParams() {
+      const keys = [
+        ["UQEE_COOKIE_SOURCE", "source"],
+        ["UQEE_COOKIE_PLATFORM", "platform"],
+        ["UQEE_COOKIE_LOGINNAME", "loginname"],
+        ["UQEE_COOKIE_SERVERID", "serverid"],
+        ["UQEE_COOKIE_FCM", "fcm"],
+        ["UQEE_COOKIE_TIMESTAMP", "timestamp"],
+        ["LogService", "logserv"],
+        ["RefreshKey", "refreshkey"]
+      ];
+      const params = {};
+      for (const [ck, pk] of keys) {
+        const val = getCookie(ck);
+        if (val) params[pk] = val;
+      }
+      return params;
+    }
+    function addToFavorite() {}
+    function gotoHomePage() { window.open("/", "_self"); }
+    function gotoForum() {}
+    function getNewbieCard() {}
+    function requestSupport() {}
+    function gotoChargePage() {}
+    function onDisconnectedHandle() { window.open("/", "_self"); }
+
+    const isHttps = window.location.protocol === "https:";
+    const wsProto = isHttps ? "wss://" : "ws://";
+    const hostName = window.location.hostname;
+    const hostWithPort = window.location.host;
+    const wsUrl = wsProto + hostWithPort + "/ws";
+
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      socketProxy: [
+        { host: hostName, port: 9118, proxyUrl: wsUrl },
+        { host: hostWithPort, port: 9118, proxyUrl: wsUrl },
+        { host: "127.0.0.1", port: 9118, proxyUrl: wsUrl }
+      ],
+      allowScriptAccess: true,
+      autoplay: "on",
+      unmuteOverlay: "hidden",
+      quality: "high",
+      letterbox: "on",
+      warnOnUnsupportedContent: false,
+      logLevel: "warn"
+    };
+  </script>
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+  <div id="bar">
+    <span>Naruto Is Me - All-in-One (Ruffle WebAssembly)</span>
+    <span id="status">Loading perloader.swf...</span>
+  </div>
+  <div id="flashContent"></div>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const ruffle = window.RufflePlayer.newest();
+      const player = ruffle.createPlayer();
+      player.id = "initializer";
+      player.name = "initializer";
+      document.getElementById("flashContent").appendChild(player);
+      player.load({
+        url: "/perloader.swf?" + Date.now(),
+        base: "/",
+        allowScriptAccess: true,
+        wmode: "direct",
+        backgroundColor: "#000000"
+      }).then(() => {
+        document.getElementById("status").textContent = "Connected (" + wsUrl + ")";
+      }).catch((err) => {
+        document.getElementById("status").textContent = "Error: " + err;
+      });
+    });
+  </script>
+</body>
+</html>
